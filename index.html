@@ -1,1 +1,185 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Rahman & Nurhidaya</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#f8f2ec;color:#60434a;
+ font-family:Georgia,'Times New Roman',serif;
+ text-align:center;
+}
+section{padding:65px 22px}
+.cover{
+ min-height:100vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ padding:30px 20px;
+ background:linear-gradient(145deg,#f5e8df,#fffaf4,#ead5d0);
+}
+.ornament{font-size:38px;color:#a77b62}
+.small{font-size:12px;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(42px,12vw,65px);font-weight:normal;color:#873e50;margin:22px 0}
+h2{font-size:30px;font-weight:normal;color:#873e50}
+h3{font-size:22px;font-weight:normal;color:#873e50}
+p{line-height:1.9;font-size:15px}
+button,.btn{
+ border:0;background:#873e50;color:white;
+ padding:14px 27px;border-radius:30px;
+ font-family:inherit;font-size:14px;
+ cursor:pointer;text-decoration:none;display:inline-block;
+ margin:8px;
+}
+.card{
+ max-width:520px;margin:20px auto;padding:30px 22px;
+ background:#fffaf5;border:1px solid #e7d2c8;
+ border-radius:5px;box-shadow:0 8px 25px #76504b12;
+}
+.divider{color:#b68b76;font-size:24px;margin:15px}
+#guest{color:#873e50;font-size:23px;font-weight:bold}
+.date{font-size:20px;color:#873e50}
+.countdown{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.countdown div{
+ background:#fffaf5;border:1px solid #e7d2c8;
+ padding:13px 15px;min-width:65px;
+}
+.countdown strong{display:block;font-size:25px;color:#873e50}
+.countdown span{font-size:10px}
+footer{padding:35px;background:#873e50;color:#fff3e9}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #dfc8bf;border-radius:8px;
+ background:#fff;color:#60434a;font-size:15px;
+}
+#content{display:none}
+</style>
+</head>
+<body>
+
+<div class="cover" id="opening">
+ <div class="ornament">❀ ❦ ❀</div>
+ <p class="small">The Wedding Of</p>
+ <h1>Rahman<br>&<br>Nurhidaya</h1>
+ <div class="divider">♡</div>
+ <p>Kepada Yth.</p>
+ <div id="guest">Tamu Undangan</div>
+ <p>Tanpa mengurangi rasa hormat,<br>kami mengundang Anda ke hari bahagia kami.</p>
+ <button onclick="openInvitation()">Buka Undangan</button>
+ <p class="small">24 April 2027</p>
+</div>
+
+<div id="content">
+<section>
+ <div class="ornament">❀</div>
+ <p class="small">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+ <h2>Dengan penuh rasa syukur</h2>
+ <p>Kami bermaksud menyelenggarakan pernikahan putra-putri kami dan mengundang Bapak/Ibu/Saudara/i untuk hadir serta memberikan doa restu.</p>
+ <h1>Rahman &<br>Nurhidaya</h1>
+ <p>Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.</p>
+</section>
+
+<section style="background:#f0e2dc">
+ <p class="small">Save The Date</p>
+ <h2>24 April 2027</h2>
+ <p>Sabtu</p>
+ <div class="countdown">
+  <div><strong id="days">0</strong><span>HARI</span></div>
+  <div><strong id="hours">0</strong><span>JAM</span></div>
+  <div><strong id="minutes">0</strong><span>MENIT</span></div>
+  <div><strong id="seconds">0</strong><span>DETIK</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="ornament">♡</div>
+ <p class="small">Wedding Event</p>
+ <h2>Akad Nikah</h2>
+ <div class="card">
+  <p class="date">Sabtu, 24 April 2027</p>
+  <p>Waktu: Menyusul</p>
+  <div class="divider">❦</div>
+  <h2>Resepsi</h2>
+  <p class="date">Sabtu, 24 April 2027</p>
+  <p>Waktu: Menyusul</p>
+ </div>
+</section>
+
+<section style="background:#f0e2dc">
+ <p class="small">Wedding Location</p>
+ <h2>Lokasi Acara</h2>
+ <div class="card">
+  <h3>Kediaman Mempelai Wanita</h3>
+  <p>Desa Nepa Mekar<br>Buton Tengah, Sulawesi Tenggara</p>
+  <a class="btn" target="_blank"
+   href="https://www.google.com/maps/search/?api=1&query=Desa+Nepa+Mekar+Buton+Tengah">
+   Buka Google Maps
+  </a>
+ </div>
+</section>
+
+<section>
+ <p class="small">RSVP</p>
+ <h2>Konfirmasi Kehadiran</h2>
+ <div class="card">
+  <p>Mohon berikan konfirmasi kehadiran Anda.</p>
+  <input id="nama" placeholder="Nama Anda">
+  <select id="hadir">
+   <option value="Hadir">InsyaAllah hadir</option>
+   <option value="Tidak hadir">Mohon maaf, tidak dapat hadir</option>
+  </select>
+  <button onclick="rsvp()">Kirim Konfirmasi</button>
+ </div>
+</section>
+
+<section style="background:#f0e2dc">
+ <div class="ornament">❀</div>
+ <h2>Terima Kasih</h2>
+ <p>Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+ <h2>Rahman & Nurhidaya</h2>
+</section>
+
+<footer>
+ <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+ <p>Rahman & Nurhidaya · 2027</p>
+</footer>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const guestName = params.get('to') || 'Tamu Undangan';
+document.getElementById('guest').textContent = guestName;
+
+function openInvitation(){
+ document.getElementById('opening').style.display='none';
+ document.getElementById('content').style.display='block';
+ window.scrollTo(0,0);
+}
+
+const wedding = new Date('2027-04-24T08:00:00+08:00').getTime();
+
+function updateCountdown(){
+ let distance = wedding - Date.now();
+ if(distance < 0) distance = 0;
+ document.getElementById('days').textContent=Math.floor(distance/86400000);
+ document.getElementById('hours').textContent=Math.floor(distance%86400000/3600000);
+ document.getElementById('minutes').textContent=Math.floor(distance%3600000/60000);
+ document.getElementById('seconds').textContent=Math.floor(distance%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function rsvp(){
+ const name=document.getElementById('nama').value.trim();
+ const hadir=document.getElementById('hadir').value;
+ if(!name){alert('Silakan masukkan nama Anda.');return;}
+ alert('Terima kasih '+name+'. Konfirmasi Anda: '+hadir+'. Silakan hubungi keluarga mempelai untuk menyampaikan konfirmasi.');
+}
+</script>
+</body>
+</html>
+
